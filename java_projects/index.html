@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Mobilier | Boutique Épurée</title>
+    <style>
+        /* --- DESIGN CLEAN & MINIMALISTE --- */
+        :root {
+            --bg: #ffffff;
+            --text-main: #1a1a1a;
+            --text-soft: #666666;
+            --accent: #000000;
+            --danger: #ff4757;
+            --card-bg: #f9f9f9;
+        }
+
+        body { 
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text-main);
+            margin: 0; 
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        header h1 {
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Grille de produits */
+        .catalogue {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .item-card {
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .image-container {
+            overflow: hidden;
+            border-radius: 4px;
+            background: #f4f4f4;
+            height: 300px;
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .item-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .item-card h3 {
+            font-weight: 500;
+            margin: 15px 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .item-card p {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            margin: 0 0 15px 0;
+        }
+
+        .btn-order {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        .btn-order:hover {
+            opacity: 0.8;
+        }
+
+        /* Notifications */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 0.9rem;
+            transform: translateY(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+        #toast.show { transform: translateY(0); }
+
+        /* Admin Panel - Clean Style */
+        .dev-access {
+            margin: 100px 0 40px 0;
+            text-align: center;
+            color: #ccc;
+            font-size: 0.7rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        #dev-section {
+            display: none;
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #000;
+            margin-bottom: 100px;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 15px; border-bottom: 2px solid #000; text-transform: uppercase; font-size: 0.7rem; }
+        td { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+        .btn-clear { background: none; border: 1px solid var(--danger); color: var(--danger); padding: 10px; cursor: pointer; margin-top: 20px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Studio Mobilier</h1>
+    </header>
+
+    <div id="toast">Produit ajouté</div>
+
+    <div class="container">
+        <div class="catalogue">
+            <div class="item-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1577146333195-66049ac1451d?w=800" alt="Table">
+                </div>
+                <h3>Table Minimaliste</h3>
+                <p>Chêne massif et lignes pures.</p>
+                <button class="btn-order" onclick="commander('Table Minimaliste')">Ajouter au projet</button>
+            </div>
+
+            <div class="item-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800" alt="Lit">
+                </div>
+                <h3>Lit Sculptural</h3>
+                <p>Confort absolu, design sobre.</p>
+                <button class="btn-order" onclick="commander('Lit Sculptural')">Ajouter au projet</button>
+            </div>
+
+            <div class="item-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800" alt="Téléphone">
+                </div>
+                <h3>Objet Connecté</h3>
+                <p>Technologie et élégance.</p>
+                <button class="btn-order" onclick="commander('Smartphone')">Ajouter au projet</button>
+            </div>
+
+            <div class="item-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1517623004182-76ae7d19a4a7?w=800" alt="Porte">
+                </div>
+                <h3>Ouverture Design</h3>
+                <p>L'entrée redéfinie.</p>
+                <button class="btn-order" onclick="commander('Porte Design')">Ajouter au projet</button>
+            </div>
+        </div>
+
+        <div class="dev-access" onclick="accesDev()">SYSTEM_LOGIN</div>
+
+        <div id="dev-section">
+            <h2 style="font-weight: 300; text-transform: uppercase;">Commandes Internes</h2>
+            <div id="liste-commandes"></div>
+            <button class="btn-clear" onclick="effacerTout()">Vider la base</button>
+        </div>
+    </div>
+
+    <script>
+        function showToast(nom) {
+            const toast = document.getElementById('toast');
+            toast.innerText = `PRODUIT AJOUTÉ : ${nom.toUpperCase()}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function commander(nom) {
+            let commandes = JSON.parse(localStorage.getItem('commandes')) || [];
+            commandes.push({ nom: nom, date: new Date().toLocaleTimeString('fr-FR') });
+            localStorage.setItem('commandes', JSON.stringify(commandes));
+            showToast(nom);
+            if(document.getElementById('dev-section').style.display === "block") afficherCommandes();
+        }
+
+        function accesDev() {
+            const mdp = prompt("Authentification requise :");
+            if (mdp === "dev2026") {
+                document.getElementById('dev-section').style.display = "block";
+                afficherCommandes();
+            }
+        }
+
+        function afficherCommandes() {
+            const container = document.getElementById('liste-commandes');
+            const commandes = JSON.parse(localStorage.getItem('commandes')) || [];
+            if (commandes.length === 0) {
+                container.innerHTML = "<p>Aucune donnée.</p>";
+                return;
+            }
+            let html = "<table><tr><th>Article</th><th>Heure</th></tr>";
+            commandes.forEach(c => {
+                html += `<tr><td>${c.nom}</td><td>${c.date}</td></tr>`;
+            });
+            html += "</table>";
+            container.innerHTML = html;
+        }
+
+        function effacerTout() {
+            localStorage.removeItem('commandes');
+            afficherCommandes();
+        }
+    </script>
+</body>
+</html>
